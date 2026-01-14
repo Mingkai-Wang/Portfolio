@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Services AI System - Live Demo</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../static/css/custom.css">
+    <style>
+        .demo-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 123, 255, 0.3);
+        }
+
+        .demo-button {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .demo-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+            color: white;
+        }
+
+        .ai-response {
+            background: rgba(0, 123, 255, 0.1);
+            border-left: 4px solid #007bff;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .market-data {
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid #007bff;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="demo-container">
+    <div class="container">
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-light mb-3">
+                    <i class="fas fa-chart-line me-3"></i>Financial Services AI System
+                </h1>
+                <p class="lead text-light opacity-75">Live Interactive Demonstration</p>
+                <div class="mt-4">
+                    <a href="../index.html" class="btn btn-outline-light me-3">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Financial Advisor Demo -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="feature-card">
+                    <h3 class="text-primary mb-3">
+                        <i class="fas fa-robot me-2"></i>AI Financial Advisor
+                    </h3>
+                    <p class="text-light mb-4">Experience our AI-powered financial advisory system with real-time
+                        personalized recommendations.</p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-light mb-3">Try These Questions:</h5>
+                            <button class="demo-button" onclick="askAI('How should I start investing with $10,000?')">
+                                Investment Strategy
+                            </button>
+                            <button class="demo-button"
+                                onclick="askAI('What are the best retirement planning options for someone in their 30s?')">
+                                Retirement Planning
+                            </button>
+                            <button class="demo-button"
+                                onclick="askAI('How can I reduce my financial risk in this market?')">
+                                Risk Management
+                            </button>
+                            <button class="demo-button"
+                                onclick="askAI('What should I know about cryptocurrency investments?')">
+                                Crypto Advice
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="text-light mb-2">Or ask your own question:</label>
+                                <textarea id="customQuestion" class="form-control bg-dark text-light border-secondary"
+                                    rows="3" placeholder="Enter your financial question here..."></textarea>
+                            </div>
+                            <button class="demo-button" onclick="askCustomQuestion()">
+                                <i class="fas fa-paper-plane me-2"></i>Ask AI
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="aiLoading" class="loading">
+                        <div class="spinner"></div>
+                        <p class="text-light">AI is analyzing your question...</p>
+                    </div>
+
+                    <div id="aiResponse" class="ai-response" style="display: none;">
+                        <h6 class="text-primary">AI Financial Advisor Response:</h6>
+                        <div id="aiResponseText"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Data Dashboard Demo -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="feature-card">
+                    <h3 class="text-success mb-3">
+                        <i class="fas fa-chart-bar me-2"></i>Real-Time Market Data
+                    </h3>
+                    <p class="text-light mb-4">Live market data integration with comprehensive financial analytics.</p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <button class="demo-button" onclick="loadMarketData('AAPL')">Apple (AAPL)</button>
+                            <button class="demo-button" onclick="loadMarketData('GOOGL')">Google (GOOGL)</button>
+                            <button class="demo-button" onclick="loadMarketData('MSFT')">Microsoft (MSFT)</button>
+                            <button class="demo-button" onclick="loadMarketData('TSLA')">Tesla (TSLA)</button>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="text-light mb-2">Enter Stock Symbol:</label>
+                                <input type="text" id="stockSymbol"
+                                    class="form-control bg-dark text-light border-secondary"
+                                    placeholder="e.g., NVDA, META, AMZN" maxlength="5">
+                            </div>
+                            <button class="demo-button" onclick="loadCustomStock()">
+                                <i class="fas fa-search me-2"></i>Get Data
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="marketLoading" class="loading">
+                        <div class="spinner"></div>
+                        <p class="text-light">Fetching real-time market data...</p>
+                    </div>
+
+                    <div id="marketData" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Support Demo -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="feature-card">
+                    <h3 class="text-warning mb-3">
+                        <i class="fas fa-headset me-2"></i>24/7 AI Customer Support
+                    </h3>
+                    <p class="text-light mb-4">Intelligent customer support system with instant responses.</p>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="text-light mb-3">Common Support Topics:</h5>
+                            <button class="demo-button" onclick="getSupport('How do I reset my account password?')">
+                                Account Issues
+                            </button>
+                            <button class="demo-button"
+                                onclick="getSupport('I need help understanding my investment portfolio performance.')">
+                                Portfolio Help
+                            </button>
+                            <button class="demo-button"
+                                onclick="getSupport('What are your fees and pricing structure?')">
+                                Fees & Pricing
+                            </button>
+                            <button class="demo-button" onclick="getSupport('How do I contact a human advisor?')">
+                                Human Support
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="text-light mb-2">Describe your issue:</label>
+                                <textarea id="supportQuestion" class="form-control bg-dark text-light border-secondary"
+                                    rows="3" placeholder="Describe your issue or question..."></textarea>
+                            </div>
+                            <button class="demo-button" onclick="getCustomSupport()">
+                                <i class="fas fa-comments me-2"></i>Get Help
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="supportLoading" class="loading">
+                        <div class="spinner"></div>
+                        <p class="text-light">Support agent is responding...</p>
+                    </div>
+
+                    <div id="supportResponse" class="ai-response" style="display: none;">
+                        <h6 class="text-warning">Customer Support Response:</h6>
+                        <div id="supportResponseText"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // AI Financial Advisor Functions
+        function askAI(question) {
+            showLoading('aiLoading');
+            hideElement('aiResponse');
+
+            setTimeout(() => {
+                const responses = {
+                    'How should I start investing with $10,000?': `
+                        <strong>Recommended Investment Strategy for $10,000:</strong><br><br>
+                        1. <strong>Emergency Fund First:</strong> Ensure you have 3-6 months of expenses saved<br>
+                        2. <strong>Diversified Portfolio:</strong> 70% stocks (mix of index funds), 30% bonds<br>
+                        3. <strong>Low-Cost Index Funds:</strong> Consider VTSAX or similar broad market funds<br>
+                        4. <strong>Dollar-Cost Averaging:</strong> Invest gradually over 6-12 months<br>
+                        5. <strong>Tax-Advantaged Accounts:</strong> Prioritize IRA/401k contributions<br><br>
+                        <em>Risk Level: Moderate | Time Horizon: 5+ years recommended</em>
+                    `,
+                    'What are the best retirement planning options for someone in their 30s?': `
+                        <strong>Retirement Planning Strategy for 30s:</strong><br><br>
+                        1. <strong>401(k) Maximization:</strong> Contribute at least to employer match<br>
+                        2. <strong>Roth IRA:</strong> $6,500 annual limit, tax-free growth<br>
+                        3. <strong>Target Date Funds:</strong> Automatic rebalancing for your retirement year<br>
+                        4. <strong>Aggressive Allocation:</strong> 80-90% stocks given long time horizon<br>
+                        5. <strong>HSA Triple Advantage:</strong> If available, max out Health Savings Account<br><br>
+                        <em>Goal: Save 15-20% of income | Current advantage: 35+ years to grow</em>
+                    `,
+                    'How can I reduce my financial risk in this market?': `
+                        <strong>Risk Reduction Strategies:</strong><br><br>
+                        1. <strong>Portfolio Diversification:</strong> Spread across asset classes and geographies<br>
+                        2. <strong>Emergency Fund:</strong> 6-12 months expenses in high-yield savings<br>
+                        3. <strong>Dollar-Cost Averaging:</strong> Regular investments reduce timing risk<br>
+                        4. <strong>Quality Bonds:</strong> Government and high-grade corporate bonds<br>
+                        5. <strong>Rebalancing:</strong> Quarterly portfolio rebalancing maintains target allocation<br><br>
+                        <em>Current market volatility requires defensive positioning</em>
+                    `,
+                    'What should I know about cryptocurrency investments?': `
+                        <strong>Cryptocurrency Investment Guide:</strong><br><br>
+                        1. <strong>High Risk Asset:</strong> Only invest what you can afford to lose<br>
+                        2. <strong>Portfolio Allocation:</strong> Maximum 5-10% of total investment portfolio<br>
+                        3. <strong>Major Cryptocurrencies:</strong> Focus on Bitcoin and Ethereum for stability<br>
+                        4. <strong>Security Measures:</strong> Use hardware wallets, enable 2FA<br>
+                        5. <strong>Tax Implications:</strong> Crypto transactions are taxable events<br><br>
+                        <em>Regulatory uncertainty and extreme volatility require caution</em>
+                    `
+                };
+
+                showAIResponse(responses[question] || 'Custom financial advice would be generated here based on your specific question.');
+            }, 2000);
+        }
+
+        function askCustomQuestion() {
+            const question = document.getElementById('customQuestion').value.trim();
+            if (!question) {
+                alert('Please enter a question first.');
+                return;
+            }
+
+            showLoading('aiLoading');
+            hideElement('aiResponse');
+
+            setTimeout(() => {
+                const response = `
+                    <strong>AI Analysis of Your Question:</strong><br><br>
+                    Thank you for your question: "${question}"<br><br>
+                    Our AI financial advisor would analyze this question considering:<br>
+                    • Your current financial situation and goals<br>
+                    • Market conditions and economic factors<br>
+                    • Risk tolerance and investment timeline<br>
+                    • Regulatory and tax implications<br><br>
+                    <em>In a live system, this would connect to Google Gemini AI for personalized advice.</em>
+                `;
+                showAIResponse(response);
+            }, 2000);
+        }
+
+        // Market Data Functions
+        function loadMarketData(symbol) {
+            showLoading('marketLoading');
+            hideElement('marketData');
+
+            setTimeout(() => {
+                const data = generateMockMarketData(symbol);
+                showMarketData(data);
+            }, 1500);
+        }
+
+        function loadCustomStock() {
+            const symbol = document.getElementById('stockSymbol').value.trim().toUpperCase();
+            if (!symbol) {
+                alert('Please enter a stock symbol.');
+                return;
+            }
+            loadMarketData(symbol);
+        }
+
+        function generateMockMarketData(symbol) {
+            const basePrice = Math.random() * 200 + 50;
+            const change = (Math.random() - 0.5) * 10;
+            const changePercent = (change / basePrice * 100).toFixed(2);
+
+            return {
+                symbol: symbol,
+                price: basePrice.toFixed(2),
+                change: change.toFixed(2),
+                changePercent: changePercent,
+                volume: (Math.random() * 10000000).toFixed(0),
+                marketCap: ((basePrice * Math.random() * 1000000000) / 1000000).toFixed(0) + 'M'
+            };
+        }
+
+        function showMarketData(data) {
+            const changeClass = parseFloat(data.change) >= 0 ? 'text-success' : 'text-danger';
+            const changeIcon = parseFloat(data.change) >= 0 ? 'fa-arrow-up' : 'fa-arrow-down';
+
+            document.getElementById('marketData').innerHTML = `
+                <div class="market-data">
+                    <h5 class="text-light">${data.symbol} - Stock Information</h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong class="text-light">Current Price:</strong><br>
+                            <span class="h4 text-primary">$${data.price}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong class="text-light">Daily Change:</strong><br>
+                            <span class="${changeClass}">
+                                <i class="fas ${changeIcon}"></i> $${Math.abs(data.change)} (${Math.abs(data.changePercent)}%)
+                            </span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong class="text-light">Volume:</strong><br>
+                            <span class="text-info">${parseInt(data.volume).toLocaleString()}</span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong class="text-light">Market Cap:</strong><br>
+                            <span class="text-warning">$${data.marketCap}</span>
+                        </div>
+                    </div>
+                    <small class="text-muted"><i class="fas fa-info-circle"></i> Live data would be provided by Alpha Vantage API integration</small>
+                </div>
+            `;
+            hideElement('marketLoading');
+            showElement('marketData');
+        }
+
+        // Customer Support Functions
+        function getSupport(question) {
+            showLoading('supportLoading');
+            hideElement('supportResponse');
+
+            setTimeout(() => {
+                const responses = {
+                    'How do I reset my account password?': `
+                        <strong>Password Reset Instructions:</strong><br><br>
+                        1. Go to the login page and click "Forgot Password"<br>
+                        2. Enter your registered email address<br>
+                        3. Check your email for a reset link (may take 5-10 minutes)<br>
+                        4. Click the link and create a new secure password<br>
+                        5. Use the new password to log in<br><br>
+                        <em>If you don't receive the email, check your spam folder or contact support.</em>
+                    `,
+                    'I need help understanding my investment portfolio performance.': `
+                        <strong>Portfolio Performance Analysis:</strong><br><br>
+                        Our system provides comprehensive portfolio insights:<br>
+                        • Real-time portfolio value and daily changes<br>
+                        • Asset allocation breakdown with visual charts<br>
+                        • Performance comparison to market benchmarks<br>
+                        • Risk analysis and diversification metrics<br>
+                        • Tax-loss harvesting opportunities<br><br>
+                        <em>Would you like to schedule a call with our financial advisor team?</em>
+                    `,
+                    'What are your fees and pricing structure?': `
+                        <strong>Transparent Fee Structure:</strong><br><br>
+                        • Portfolio Management: 0.75% annually<br>
+                        • Financial Planning: $199 one-time setup<br>
+                        • Investment Trades: $0 commission<br>
+                        • Account Maintenance: No monthly fees<br>
+                        • Premium AI Advisory: $29/month<br><br>
+                        <em>All fees are clearly disclosed with no hidden charges.</em>
+                    `,
+                    'How do I contact a human advisor?': `
+                        <strong>Human Advisor Contact Options:</strong><br><br>
+                        • Phone Support: 1-800-FINANCE (24/7)<br>
+                        • Video Consultation: Schedule through your dashboard<br>
+                        • In-Person Meeting: Available in major cities<br>
+                        • Priority Email: advisor@financialservices.com<br>
+                        • Live Chat: Available during business hours<br><br>
+                        <em>Premium clients get dedicated advisor assignment.</em>
+                    `
+                };
+
+                showSupportResponse(responses[question] || 'Our support team would provide detailed assistance for your specific issue.');
+            }, 1800);
+        }
+
+        function getCustomSupport() {
+            const question = document.getElementById('supportQuestion').value.trim();
+            if (!question) {
+                alert('Please describe your issue first.');
+                return;
+            }
+
+            showLoading('supportLoading');
+            hideElement('supportResponse');
+
+            setTimeout(() => {
+                const response = `
+                    <strong>Support Ticket Created:</strong><br><br>
+                    Issue: "${question}"<br><br>
+                    Our AI support system would:<br>
+                    • Analyze your issue using natural language processing<br>
+                    • Search our knowledge base for relevant solutions<br>
+                    • Provide step-by-step resolution guidance<br>
+                    • Escalate to human agents if needed<br>
+                    • Create a ticket for tracking and follow-up<br><br>
+                    <em>Typical response time: Under 2 minutes for AI, 15 minutes for human agents.</em>
+                `;
+                showSupportResponse(response);
+            }, 1800);
+        }
+
+        // Utility Functions
+        function showLoading(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+
+        function hideElement(elementId) {
+            document.getElementById(elementId).style.display = 'none';
+        }
+
+        function showElement(elementId) {
+            document.getElementById(elementId).style.display = 'block';
+        }
+
+        function showAIResponse(content) {
+            document.getElementById('aiResponseText').innerHTML = content;
+            hideElement('aiLoading');
+            showElement('aiResponse');
+        }
+
+        function showSupportResponse(content) {
+            document.getElementById('supportResponseText').innerHTML = content;
+            hideElement('supportLoading');
+            showElement('supportResponse');
+        }
+    </script>
+</body>
+
+</html>

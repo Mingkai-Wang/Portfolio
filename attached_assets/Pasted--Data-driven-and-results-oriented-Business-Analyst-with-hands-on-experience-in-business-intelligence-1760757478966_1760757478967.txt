@@ -1,0 +1,66 @@
+"Data-driven and results-oriented Business Analyst with hands-on experience in business intelligence, process automation, and data analytics. Proficient in SQL, Power BI, Tableau, and Python, with a proven ability to translate complex data into actionable insights that support business strategy and operational improvements. Experienced collaborating across business and technical teams to gather requirements, develop KPIs, and deliver automated dashboards and data pipelines. Recognized for independently driving analytical projects and clearly communicating results and recommendations to cross-functional stakeholders."
+
+10 minutes ago
+
+3 messages & 5 actions
+Perfect! Let me update the professional summary on your About page now.
+Checkpoint made
+10 minutes ago
+Update personal summary with detailed professional experience
+33 seconds of work
+why not change
+
+6 minutes ago
+did you deploy it?
+
+6 minutes ago
+
+3 messages & 6 actions
+I see the issue! The screenshot shows the old text is still displaying. Let me check the logs and verify what's happening:
+Checkpoint made
+5 minutes ago
+Add screenshot of the application's interface for reference
+30 seconds of work
+https://W-Mingkai-Portfolio.replit.app no change still
+
+5 minutes ago
+
+2 messages & 3 actions
+Ah, I see! You're looking at the **deployed/published version** at `W-Mingkai-Portfolio.replit.app`, which is separate from the development environment. Let me check how Replit deployments work:
+can I see live in development
+
+1 minute ago
+
+Provided development URL access
+Yes! Let me get the development URL for you:
+
+
+Executed env | grep REPL
+
+Found development domain
+Yes! Here's your development URL where you can see the live changes:
+
+Development Site:
+https://10a416fe-9c41-4e24-925a-ac9ac7f3a96f-00-1e8k2pfio2bc9.riker.replit.dev
+
+This is what I see when I test your site - it has the updated professional summary and new resume PDF.
+
+Summary of your two URLs:
+
+Development (what you just asked for):
+
+https://10a416fe-9c41-4e24-925a-ac9ac7f3a96f-00-1e8k2pfio2bc9.riker.replit.dev
+✅ Has your latest changes (new summary + new resume)
+Updates automatically when I change code
+For testing only
+Published/Production (what you shared earlier):
+
+https://W-Mingkai-Portfolio.replit.app
+❌ Still has old version until you republish
+This is the public URL you share with employers
+Needs manual "Republish" to update
+Try the development URL above and you'll see all your updates! Then when you're happy with it, click "Republish" in Replit to update the production site.
+
+23 seconds of work
+
+Scroll to l
